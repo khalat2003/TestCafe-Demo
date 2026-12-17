@@ -8,6 +8,8 @@ fixture('Homepage Test')
 // Test the homepage
 test('Check Homepage', async t => {
 
+    await t.click(Selector('[aria-label="Close Welcome Banner"]'));
+    await t.wait(1000);
     // Check if the website exists
     await t.expect(Selector('app-root').exists).ok();
 

@@ -8,6 +8,8 @@ fixture('Navigation Test')
 // Test login navigation
 test('Check Navigation', async t => {
 
+    await t.click(Selector('[aria-label="Close Welcome Banner"]'));
+    await t.wait(1000);
     // Wait before starting
     await t.wait(2000);
 

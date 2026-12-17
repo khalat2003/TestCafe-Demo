@@ -8,6 +8,8 @@ fixture('Login Validation Test')
 // Test empty login
 test('Check Empty Login', async t => {
 
+    await t.click(Selector('[aria-label="Close Welcome Banner"]'));
+    await t.wait(1000);
     // Open account menu
     await t.click(Selector('button[aria-label="Show/hide account menu"]'));
     await t.wait(2000);

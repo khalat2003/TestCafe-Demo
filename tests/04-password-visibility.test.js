@@ -8,6 +8,8 @@ fixture('Password Visibility Test')
 // Test password visibility
 test('Check Password Visibility', async t => {
 
+    await t.click(Selector('[aria-label="Close Welcome Banner"]'));
+    await t.wait(1000);
     // Open login page
     await t.click(Selector('button[aria-label="Show/hide account menu"]'));
     await t.wait(2000);
