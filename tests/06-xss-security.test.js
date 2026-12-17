@@ -36,8 +36,7 @@ test('Check XSS Payload Reflection', async t => {
     // Check whether the payload exists in HTML
 // Check whether the script element exists
     await t.expect(
-    Selector('#searchValue').find('script').exists
-    ).ok();
+    Selector('#searchValue').find('script').exists).ok();
     // Check no results message
     await t.expect(Selector('.noResultText').exists).ok();
 
