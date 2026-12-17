@@ -33,7 +33,11 @@ test('Check SQL Injection', async t => {
     await t.wait(10000);
 
     // Check whether login was successful
-    await t.expect(Selector('button[aria-label="Show/hide account menu"]').exists).ok();
+    // Verify admin login
+    await t.expect(
+        Selector('button[aria-label="Go to user profile"]')
+        .withText('admin@juice-sh.op').exists
+    ).ok();
 
     console.log('SQL Injection Test Passed!');
 });
