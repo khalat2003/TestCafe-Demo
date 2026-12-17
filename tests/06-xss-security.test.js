@@ -1,11 +1,12 @@
+
 import { Selector } from 'testcafe';
 
 // Open Juice Shop
 fixture('XSS Security Test')
     .page('http://localhost:3000');
 
-// Test XSS in search
-test('Check XSS Payload', async t => {
+// Test XSS payload reflection
+test('Check XSS Payload Reflection', async t => {
 
     // Close welcome banner
     await t.click(Selector('[aria-label="Close Welcome Banner"]'));
@@ -18,13 +19,27 @@ test('Check XSS Payload', async t => {
     // Find search input
     const searchInput = Selector('input[type="text"]');
 
-    // Enter a harmless XSS test payload
-    await t.typeText(searchInput, '<script>alert("XSS")</script>');
+    // Enter XSS test payload
+    const payload = '<script>alert("XSS")</script>';
+
+    await t.typeText(searchInput, payload);
+    await t.wait(1000);
+
+    // Submit search
+    await t.pressKey('enter');
     await t.wait(3000);
 
-    // Check that the payload was entered
-    await t.expect(searchInput.value)
-        .eql('<script>alert("XSS")</script>');
+    // Check search result
+    await t.expect(Selector('#searchValue').exists).ok();
 
-    console.log('XSS Payload Input Test Passed!');
+    // Check payload reflection
+    // Check whether the payload exists in HTML
+// Check whether the script element exists
+    await t.expect(
+    Selector('#searchValue').find('script').exists
+    ).ok();
+    // Check no results message
+    await t.expect(Selector('.noResultText').exists).ok();
+
+    console.log('XSS Payload Reflection Test Passed!');
 });
